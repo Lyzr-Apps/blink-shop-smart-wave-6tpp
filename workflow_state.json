@@ -1,0 +1,26 @@
+{
+  "project": "Accessible E-Commerce Voice & Eye-Blink Assistant",
+  "status": "agents_created",
+  "agents": {
+    "shopping_assistant": {
+      "agent_id": "699d1e5986621feaca1b03b9",
+      "name": "Shopping Assistant",
+      "node_id": "shopping_assistant_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "agent_type": "text",
+      "has_voice_config": false,
+      "has_image_output": false,
+      "has_file_output": false,
+      "has_knowledge_base": false
+    }
+  },
+  "agent_ids": ["699d1e5986621feaca1b03b9"],
+  "rag_ids": [],
+  "schedule_ids": [],
+  "response_schemas": {
+    "shopping_assistant": "response_schemas/shopping_assistant_response.json"
+  }
+}

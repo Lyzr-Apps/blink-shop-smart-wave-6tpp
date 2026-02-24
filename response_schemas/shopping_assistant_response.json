@@ -1,0 +1,86 @@
+{
+  "agent_name": "Shopping Assistant",
+  "agent_id": "699d1e5986621feaca1b03b9",
+  "description": "Accessible E-Commerce Voice Assistant that helps visually impaired users shop online through voice commands - search products, describe products, manage cart, and guide through checkout.",
+  "agent_type": "text",
+  "accessor": "api",
+  "auto_generated": true,
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "ShoppingAssistantResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "The action type: search_results, product_detail, cart_update, checkout_guide, help, greeting, error"
+          },
+          "message": {
+            "type": "string",
+            "description": "The main voice message to be spoken to the user via TTS"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "price": { "type": "string" },
+                "original_price": { "type": "string" },
+                "rating": { "type": "string" },
+                "availability": { "type": "string" },
+                "features": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "image_description": { "type": "string" }
+              },
+              "required": ["name", "price", "original_price", "rating", "availability", "features", "image_description"],
+              "additionalProperties": false
+            },
+            "description": "List of products (for search results or product details)"
+          },
+          "cart": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": { "type": "string" },
+                    "price": { "type": "string" },
+                    "quantity": { "type": "string" }
+                  },
+                  "required": ["name", "price", "quantity"],
+                  "additionalProperties": false
+                }
+              },
+              "total": { "type": "string" }
+            },
+            "required": ["items", "total"],
+            "additionalProperties": false,
+            "description": "Cart contents"
+          },
+          "current_product_index": {
+            "type": "string",
+            "description": "Index of currently focused product"
+          },
+          "total_products": {
+            "type": "string",
+            "description": "Total number of products in results"
+          },
+          "navigation_hint": {
+            "type": "string",
+            "description": "Hint for next available voice commands"
+          }
+        },
+        "required": ["action", "message", "products", "cart", "current_product_index", "total_products", "navigation_hint"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
